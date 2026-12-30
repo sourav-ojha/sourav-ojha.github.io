@@ -1,0 +1,85 @@
+@font-face{font-family:"Host Grotesk";src:url(fonts/host-grotesk.woff2) format("woff2");font-weight:300 800;font-display:swap}
+
+*{box-sizing:border-box;min-width:0}
+html{background:#101113;-webkit-text-size-adjust:100%}
+body{margin:0;color:#fff;font:17px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+.skip{position:fixed;z-index:20;left:12px;top:-80px;background:#fff;color:#101113;padding:12px 18px;border-radius:12px}
+.skip:focus{top:12px}
+.needs-js{display:none}.js .needs-js{display:block}
+
+/* Header: fixed, takes the ink of the scene underneath it */
+header{position:fixed;z-index:10;inset:0 0 auto;display:flex;justify-content:space-between;padding:10px 4vw;font-weight:500;color:var(--bar,#fff);transition:color .2s;pointer-events:none}
+html:not(.js) header{position:absolute}
+header a{pointer-events:auto;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header .name{font-weight:650}header nav{display:flex;gap:26px}header a:hover{text-decoration:underline}
+
+/* Scenes stack: each sticks while the next slides over it. --top is set in main.js so tall scenes scroll fully first. */
+.scene{--g:#101113;--i:#fff;position:relative;min-height:100vh;min-height:100svh;padding:clamp(74px,11vh,112px) 4vw 5vh;display:flex;flex-direction:column;background:var(--g);color:var(--i);border-radius:clamp(24px,2.6vw,40px) clamp(24px,2.6vw,40px) 0 0;overflow:hidden;transform-origin:50% 0}
+.js .scene{position:sticky;top:var(--top,0px)}
+.js .scene:not(.last){transform:scale(calc(1 - var(--out,0)*.05))}
+.sky{--g:#5ac8fa;--i:#04121b}.coral{--g:#ff6a4d;--i:#210600}.mint{--g:#c9f7ea;--i:#06231f}.sun{--g:#ffd84a;--i:#17140a}
+
+h1,h2{font-weight:600;letter-spacing:-.05em;line-height:.92;margin:0}
+h1{font-size:clamp(46px,8vw,136px);max-width:11ch;text-wrap:balance}
+h2{font-size:clamp(46px,11.5vw,210px)}
+h3{font-size:clamp(26px,2.5vw,44px);font-weight:600;line-height:1.08;letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
+
+.hero{border-radius:0;perspective:1400px}
+.intro{position:absolute;left:4vw;bottom:5vh;max-width:33ch;font-size:19px;margin:0}
+.float{position:absolute;right:-3vw;bottom:-7vh;width:58vw;transform-style:preserve-3d;transform:translateY(calc(var(--p,0)*-16vh)) rotateX(calc((1 - var(--p,0))*(18deg + var(--y,0)*5deg))) rotateY(calc((1 - var(--p,0))*(-24deg + var(--x,0)*8deg))) rotateZ(calc((1 - var(--p,0))*7deg))}
+.float img{display:block;width:78%;height:auto;border-radius:16px;box-shadow:0 50px 80px -24px #000c}
+.float img+img{position:absolute;left:34%;top:42%;transform:translateZ(120px)}
+
+.row{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px 5vw;align-items:center;padding-top:3vh}
+.copy{align-self:start;padding-top:1.5vh}
+.copy p{margin:0 0 18px;max-width:40ch}
+.copy .role{font-weight:600;margin-bottom:10px}
+.figure b{display:block;font-size:clamp(36px,4.3vw,72px);line-height:1;letter-spacing:-.045em;font-weight:600;margin-bottom:8px}
+.shot{width:100%;height:auto;border-radius:20px;box-shadow:0 40px 70px -30px #000a}
+
+.plan{width:100%;height:auto;overflow:visible}
+.plan text{font:500 25px "Host Grotesk",system-ui,sans-serif;text-anchor:middle;fill:#210600}
+.plan .light{fill:#fff}.plan .dark{fill:#210600}.plan .in{fill:#ff6a4d}
+.wires path{fill:none;stroke:#210600;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+@media(prefers-reduced-motion:no-preference){
+ .js .wires path{stroke-dashoffset:1}.js .devs{opacity:0;transform:translateX(-24px)}
+ .js .on-stage .wires path{stroke-dashoffset:0;transition:stroke-dashoffset .6s ease-out .15s}
+ .js .on-stage .wires path:not(:first-child){transition-delay:.6s}
+ .js .on-stage .devs{opacity:1;transform:none;transition:opacity .4s 1s,transform .5s ease-out 1s}
+}
+
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 16px/1 "Host Grotesk",system-ui,sans-serif;min-height:48px;padding:0 20px;border-radius:24px;border:2px solid var(--i);background:none;color:var(--i);cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--i);color:var(--g)}
+.demo{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 40px 70px -40px #06231f99}
+.demo img{display:block;width:100%;height:auto;aspect-ratio:1.9;object-fit:cover;object-position:top}
+.controls{padding:18px 22px 22px}.controls p{margin:0 0 14px;font-weight:500;min-height:3em}
+
+.run ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
+.run li{padding:clamp(12px,2vh,20px) 26px;border-radius:99px;background:var(--i);color:var(--g);font-size:clamp(17px,1.6vw,24px);font-weight:500;margin-left:calc(var(--n,0)*2.6vw);display:flex;justify-content:space-between;gap:14px}
+.run li:nth-child(2){--n:1}.run li:nth-child(3){--n:2}.run li:nth-child(4){--n:3}.run li:nth-child(5){--n:4}
+.run li::after{content:attr(data-s)}
+.run.busy li,.run.done li{background:color-mix(in srgb,var(--i) 12%,var(--g));color:var(--i)}
+.run li.yes{background:var(--i)!important;color:var(--g)!important}
+.run li.no{background:#fff!important;color:#a31800!important}
+.said{margin:14px 0 0;font-weight:600;min-height:1.5em}
+
+.lead{font-size:clamp(22px,2.3vw,34px);line-height:1.2;letter-spacing:-.02em;max-width:24ch!important}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:28px;background:#fff;color:#101113;font-weight:600;text-decoration:none;margin:0 10px 10px 0}
+.go.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.go:hover{background:#ffd84a;color:#17140a;box-shadow:none}
+
+.last .row{flex:none}
+.bands{position:absolute;inset:auto 0 0;height:38vh;pointer-events:none}
+.bands i{position:absolute;inset:0;border-radius:clamp(24px,2.6vw,40px) clamp(24px,2.6vw,40px) 0 0;background:#5ac8fa}
+.bands i:nth-child(2){top:25%;background:#ff6a4d}.bands i:nth-child(3){top:50%;background:#c9f7ea}.bands i:nth-child(4){top:75%;background:#ffd84a}
+
+@media(max-width:760px){
+ .row{grid-template-columns:minmax(0,1fr);align-content:start;gap:20px}
+ h2{font-size:clamp(40px,13.2vw,90px)}
+ .float{width:120vw;right:-34vw;bottom:34vh}
+ .run li{margin-left:calc(var(--n,0)*8px);padding:12px 20px}
+}
+@media(max-height:560px) and (min-width:761px){.intro{position:static;margin-top:24px}}
+@media(prefers-reduced-motion:reduce){.js .scene:not(.last),.float img{transition:none}.js .scene:not(.last){transform:none}}

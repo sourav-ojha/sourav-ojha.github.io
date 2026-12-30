@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sourav Ojha, software lead and engineer</title>
+<meta name="description" content="Sourav Ojha is a software lead and engineer. Head of Development at VULNCON, architecture, backend and Google Cloud at Better Learning, and Software Engineer at Cigna Healthcare.">
+<link rel="canonical" href="https://souravojha.in/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://souravojha.in/">
+<meta property="og:title" content="Sourav Ojha leads software from idea to live">
+<meta property="og:description" content="I design the architecture, work on the backend and guide the developers building it.">
+<meta property="og:image" content="https://souravojha.in/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101113">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<header id="bar"><a class="name" href="#top">Sourav Ojha</a><nav aria-label="Main"><a href="#work">Work</a><a href="#contact">Contact</a></nav></header>
+<main>
+
+<section class="scene hero" id="top">
+  <h1>I lead software from idea to live.</h1>
+  <div class="float" aria-hidden="true"><img src="sizetune.webp" alt="" width="1280" height="785"><img src="vulncon.webp" alt="" width="1275" height="785"></div>
+  <p class="intro">I design the architecture, work on the backend and guide the developers building it. Five years in, I'm a Software Engineer at Cigna Healthcare.</p>
+</section>
+
+<section class="scene sky" id="work">
+  <h2>VULNCON</h2>
+  <div class="row">
+    <div class="copy">
+      <p class="role">Head of Development</p>
+      <h3>A conference date doesn't move. The software has to be ready.</h3>
+      <p>VULNCON is a security conference in Bengaluru. I joined in 2023, and I oversee its website and ticket portal and guide two developers.</p>
+      <p class="figure"><b>Every ticket</b> since the 2025 event has gone through the portal.</p>
+      <p><a href="https://vulncon.in/">Visit vulncon.in</a></p>
+    </div>
+    <img class="shot" src="vulncon.webp" alt="The VULNCON home page, with a photo of the 2026 main stage" width="1275" height="785">
+  </div>
+</section>
+
+<section class="scene coral">
+  <h2>Better Learning</h2>
+  <div class="row">
+    <div class="copy">
+      <p class="role">Architecture, backend and cloud</p>
+      <h3>I take a product requirement all the way to the cloud.</h3>
+      <p>I turn what the product needs into a technical plan, design the architecture and work on the backend. I also worked on the infrastructure on Google Cloud, and I know AWS too.</p>
+      <p>Along the way, I guide three frontend and backend developers.</p>
+    </div>
+    <svg class="plan" viewBox="0 0 640 324" role="img" aria-label="A product requirement goes through architecture, backend and Google Cloud, and comes out as working software">
+      <g class="wires"><path pathLength="1" d="M160 162H200"/><path pathLength="1" d="M458 162H498"/></g>
+      <rect x="0" y="104" width="162" height="116" rx="28" class="light"/><text x="81" y="155">Product</text><text x="81" y="185">requirement</text>
+      <rect x="198" y="0" width="262" height="324" rx="44" class="dark"/><rect x="222" y="24" width="214" height="84" rx="24" class="in"/><text x="329" y="74">Architecture</text><rect x="222" y="120" width="214" height="84" rx="24" class="in"/><text x="329" y="170">Backend</text><rect x="222" y="216" width="214" height="84" rx="24" class="in"/><text x="329" y="266">Google Cloud</text>
+      <g class="devs"><rect x="496" y="104" width="144" height="116" rx="28" class="light"/><text x="568" y="155">Working</text><text x="568" y="185">software</text></g>
+    </svg>
+  </div>
+</section>
+
+<section class="scene mint">
+  <h2>SizeTune</h2>
+  <div class="row">
+    <div class="copy">
+      <p class="role">My own product</p>
+      <h3>“File too large” shouldn't cost anyone an application.</h3>
+      <p>I built SizeTune to get photos and signatures under a form's exact size limit. It runs in your browser, so your pictures never leave your device. If a limit can't be met, it says so.</p>
+      <p><a href="https://sizetune.com/">Use the real thing at sizetune.com</a></p>
+    </div>
+    <div class="demo" id="squeeze">
+      <img id="photo" src="sizetune.webp" alt="SizeTune image resizer" width="1280" height="785">
+      <div class="controls needs-js">
+        <p id="kb" role="status">Pick a limit. This page will compress a picture live.</p>
+        <div class="pills" role="group" aria-label="File size limit"><button data-kb="100">100 KB</button><button data-kb="40">40 KB</button><button data-kb="15">15 KB</button><button data-kb="2">2 KB</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene sun">
+  <h2>Release CLI</h2>
+  <div class="row">
+    <div class="copy">
+      <p class="role">My open source tool</p>
+      <h3>Release day should be boring.</h3>
+      <p>I built a command line tool that turns Git history into a release branch, sorted notes and a pull request. If the repository isn't ready, it stops before changing anything.</p>
+      <p><a href="https://github.com/sourav-ojha/git-release-cli">Read the code on GitHub</a></p>
+    </div>
+    <div class="run">
+      <ol><li>Check the working tree</li><li>Cut the release branch</li><li>Write notes from commits</li><li>Open the pull request</li></ol>
+      <div class="needs-js"><div class="pills" role="group" aria-label="Try a release"><button data-ok="Ready for a person to review and merge.">Release a clean repo</button><button data-stop="0" data-ok="Stopped. Commit or discard your changes first.">Leave changes uncommitted</button></div>
+      <p class="said" role="status">Pick one to see what it does.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene last" id="contact">
+  <h2>Your turn.</h2>
+  <div class="row">
+    <div class="copy">
+      <p class="lead">Got a rough idea, or a team that needs a lead? Send me the messy version.</p>
+      <p><a class="go" href="https://www.linkedin.com/in/sourav-ojha/">Message me on LinkedIn</a><a class="go line" href="https://github.com/sourav-ojha">GitHub</a></p>
+    </div>
+  </div>
+  <div class="bands" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</section>
+
+</main>
+<script src="main.js"></script>
+</body>
+</html>
