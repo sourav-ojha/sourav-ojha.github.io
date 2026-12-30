@@ -24,7 +24,7 @@ header .name{font-weight:650}header nav{display:flex;gap:26px}header a:hover{tex
 h1,h2{font-weight:600;letter-spacing:-.05em;line-height:.92;margin:0}
 h1{font-size:clamp(46px,8vw,136px);max-width:11ch;text-wrap:balance}
 h2{font-size:clamp(46px,11.5vw,210px)}
-h3{font-size:clamp(20px,1.7vw,26px);font-weight:600;line-height:1.2;letter-spacing:-.02em;margin:0 0 12px}
+h3{font-size:clamp(26px,2.5vw,44px);font-weight:600;line-height:1.08;letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
 
 .hero{border-radius:0;perspective:1400px}
 .intro{position:absolute;left:4vw;bottom:5vh;max-width:33ch;font-size:19px;margin:0}
@@ -34,13 +34,14 @@ h3{font-size:clamp(20px,1.7vw,26px);font-weight:600;line-height:1.2;letter-spaci
 
 .row{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px 5vw;align-items:center;padding-top:3vh}
 .copy{align-self:start;padding-top:1.5vh}
-.copy p{margin:0 0 20px;max-width:40ch}
+.copy p{margin:0 0 18px;max-width:40ch}
+.copy .role{font-weight:600;margin-bottom:10px}
 .figure b{display:block;font-size:clamp(36px,4.3vw,72px);line-height:1;letter-spacing:-.045em;font-weight:600;margin-bottom:8px}
 .shot{width:100%;height:auto;border-radius:20px;box-shadow:0 40px 70px -30px #000a}
 
 .plan{width:100%;height:auto;overflow:visible}
 .plan text{font:500 25px "Host Grotesk",system-ui,sans-serif;text-anchor:middle;fill:#210600}
-.plan .light{fill:#fff}.plan .dark{fill:#210600}.plan .on{fill:#fff}
+.plan .light{fill:#fff}.plan .dark{fill:#210600}.plan .in{fill:#ff6a4d}
 .wires path{fill:none;stroke:#210600;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
 @media(prefers-reduced-motion:no-preference){
  .js .wires path{stroke-dashoffset:1}.js .devs{opacity:0;transform:translateX(-24px)}
